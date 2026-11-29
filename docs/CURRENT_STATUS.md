@@ -49,9 +49,9 @@ Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supa
 ## 29 November 2026 — reusable Player of the Month artwork
 
 - November's award article is saved in the protected manager news desk as an unscheduled draft. The public route and news feed exclude it. Publication and any squad announcement require separate explicit approval.
-- The artwork branch adds `public/potm-generic.jpg` for spoiler-free homepage, news and social previews. Obtain deployment approval for this asset before publishing any article that uses it. The main branch was at `89cf582a3f494c4dbe6f1f5f8e9fcdc58aae2648` during preparation. The Vercel connector returned no production records for this project, so the live commit was unverified.
+- The artwork branch adds `public/potm-generic.jpg` for spoiler-free news and social previews. Obtain deployment approval for this asset before publishing any article that uses it. The main branch was at `89cf582a3f494c4dbe6f1f5f8e9fcdc58aae2648` during preparation. The Vercel connector returned no production records for this project, so the live commit was unverified.
 - PR #44 also previews the homepage treatment separately for awards using the generic artwork. Once the award is published and is the latest story, the homepage reads the full headline and existing player photo from the published-only article RPC. News listing, social metadata and the separate push title retain their spoiler-free treatment.
-- Use the existing player photo field for the full article and keep the reusable asset free of player names, player photos and months.
+- Use the existing player photo field for the full article and reuse October’s floodlit stadium artwork for the spoiler-free cards. The generic version omits the month, which belongs in the preview headline, and any winner details.
 
 ## Production and recently completed
 
