@@ -9,5 +9,5 @@ export const getPublishedArticle=cache(async(slug)=>{
  return data?.[0]||null;
 });
 export function previewCard(row){
- return {date:row.published_at,displayDate:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyle:'long'}).format(new Date(row.published_at)),label:'CLUB NEWS',category:row.category,title:row.preview_title,summary:row.summary,link:`/news/${row.slug}`,image:row.image_url,imageAlt:row.preview_title,imageFit:'contain',thumbnail:true,button:'Read Story →'};
+ return {date:row.published_at,displayDate:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyle:'long'}).format(new Date(row.published_at)),label:'CLUB NEWS',category:row.category,slug:row.slug,title:row.preview_title,summary:row.summary,link:`/news/${row.slug}`,image:row.image_url,imageAlt:row.preview_title,imageFit:'contain',thumbnail:true,button:'Read Story →'};
 }
