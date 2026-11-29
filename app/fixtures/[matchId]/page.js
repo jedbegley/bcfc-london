@@ -369,7 +369,12 @@ export default async function PublicMatchReport({ params }) {
       <h2 style={{ margin: "0 0 24px", lineHeight: 1.2 }}>{paragraph}</h2>
     ) : (
       <p style={styles.paragraph}>
-        {Number(matchId) === 14 && paragraph.includes("Jack Smith then made amends") && (
+        {Number(matchId) === 8 && paragraph.includes("brand-new Bristol City kit for the first time") ? (
+          <>{paragraph.split("brand-new Bristol City kit")[0]}<Link href="/news/scott-murray-new-kit" style={{ color: "#e31b23" }}>brand-new Bristol City kit</Link>{paragraph.split("brand-new Bristol City kit")[1]}</>
+        ) : paragraph}
+      </p>
+    )}
+    {Number(matchId) === 14 && paragraph.includes("Jack Smith then made amends") && (
       <figure style={{ margin: "0 auto 28px", maxWidth: "420px" }}>
         <video controls playsInline preload="metadata" aria-label="Jack Smith’s headed goal"
           style={{ display: "block", width: "100%", aspectRatio: "512 / 910", background: "#111" }}>
@@ -377,11 +382,6 @@ export default async function PublicMatchReport({ params }) {
         </video>
         <figcaption>Smithy rises highest to head home Cam’s corner.</figcaption>
       </figure>
-    )}
-    {Number(matchId) === 8 && paragraph.includes("brand-new Bristol City kit for the first time") ? (
-          <>{paragraph.split("brand-new Bristol City kit")[0]}<Link href="/news/scott-murray-new-kit" style={{ color: "#e31b23" }}>brand-new Bristol City kit</Link>{paragraph.split("brand-new Bristol City kit")[1]}</>
-        ) : paragraph}
-      </p>
     )}
     {Number(matchId) === 8 && paragraph.includes("brand-new Bristol City kit for the first time") && (
       <figure style={{ margin: "0 0 28px" }}>
