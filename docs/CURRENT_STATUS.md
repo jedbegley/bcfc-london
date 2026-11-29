@@ -46,6 +46,12 @@ Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supa
 - Recruitment enquiry form and private manager notification are deferred until private storage, validation, rate limiting and notification delivery can be tested. Email, Instagram and X contacts work without a form. No player notification is part of recruitment work.
 - Main release status below predates PR #22; recheck main and live Supabase when this branch resumes. No player notification is part of recruitment work.
 
+## 29 November 2026 — reusable Player of the Month artwork
+
+- November's award article is saved in the protected manager news desk as an unscheduled draft. The public route and news feed exclude it. Publication and any squad announcement require separate explicit approval.
+- The artwork branch adds `public/potm-generic.jpg` for spoiler-free homepage, news and social previews. Obtain deployment approval for this asset before publishing any article that uses it. The main branch was at `89cf582a3f494c4dbe6f1f5f8e9fcdc58aae2648` during preparation. The Vercel connector returned no production records for this project, so the live commit was unverified.
+- Use the existing player photo field for the full article and keep the reusable asset free of player names, player photos and months.
+
 ## Production and recently completed
 
 - Main release commit `814b203b7e8bd4bff512630b0898af1efc191d5a` merged PR #20; GitHub's Vercel check is `success`. Production `/fixtures/11` HTML contains the new payment section and East Putney SumUp URL. The connected Vercel API could not independently inspect project configuration; verify team scope before the next release.
