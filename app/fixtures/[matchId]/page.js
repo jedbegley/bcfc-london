@@ -140,7 +140,7 @@ export default async function PublicMatchReport({ params }) {
   const meet = formatMatchTime(match.meet_time);
   const isThreeLittleBirdsResult = isCompleted && !isWalkover && Number(matchId) === 12;
   const isHaydonsParkResult = isCompleted && !isWalkover && Number(matchId) === 13;
-  const fixturePaymentOpponent = { 11: "East Putney", 12: "Three Little Birds", 13: "Haydons Park" }[Number(matchId)];
+  const fixturePaymentOpponent = { 11: "East Putney", 12: "Three Little Birds", 13: "Haydons Park", 14: "Barnes Stormers" }[Number(matchId)];
   let votingCandidates = null;
   if (isThreeLittleBirdsResult || isHaydonsParkResult) {
     const lineupFunction = isHaydonsParkResult
@@ -331,6 +331,12 @@ export default async function PublicMatchReport({ params }) {
 
       <section style={styles.content}>
         <div style={styles.report}>
+          {isCompleted && Number(matchId) === 14 && (
+            <Image src="/matches/14/barn-elms-pitch.webp"
+              alt="Two large puddles on the pitch at Barn Elms"
+              width={900} height={1200} sizes="(max-width: 768px) 88vw, 620px"
+              style={{ width: "100%", maxWidth: "620px", height: "auto", display: "block", margin: "0 auto 28px" }} />
+          )}
           {isHaydonsParkResult && (
             <Image
               src="/matches/13/haydons-park-match-action.jpg"
@@ -363,7 +369,16 @@ export default async function PublicMatchReport({ params }) {
       <h2 style={{ margin: "0 0 24px", lineHeight: 1.2 }}>{paragraph}</h2>
     ) : (
       <p style={styles.paragraph}>
-        {Number(matchId) === 8 && paragraph.includes("brand-new Bristol City kit for the first time") ? (
+        {Number(matchId) === 14 && paragraph.includes("Jack Smith then made amends") && (
+      <figure style={{ margin: "0 auto 28px", maxWidth: "420px" }}>
+        <video controls playsInline preload="metadata" aria-label="Jack Smith’s headed goal"
+          style={{ display: "block", width: "100%", aspectRatio: "512 / 910", background: "#111" }}>
+          <source src="/matches/14/smithy-header.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Smithy rises highest to head home Cam’s corner.</figcaption>
+      </figure>
+    )}
+    {Number(matchId) === 8 && paragraph.includes("brand-new Bristol City kit for the first time") ? (
           <>{paragraph.split("brand-new Bristol City kit")[0]}<Link href="/news/scott-murray-new-kit" style={{ color: "#e31b23" }}>brand-new Bristol City kit</Link>{paragraph.split("brand-new Bristol City kit")[1]}</>
         ) : paragraph}
       </p>
