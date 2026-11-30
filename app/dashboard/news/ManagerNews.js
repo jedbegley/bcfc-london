@@ -77,6 +77,7 @@ export default function ManagerNews({id}){
  {preview?<>{homepage&&<div className={styles.card}>
  <h2>Homepage after publication</h2>
  <h3>{homepage.title}</h3>
+ <p>{homepage.summary}</p>
  <img src={homepage.image} alt={homepage.imageAlt} style={{width:'100%',maxWidth:410}}/>
  </div>}<div className={styles.card}><h2>{homepage?'News listing and social preview':'Public preview'}</h2><img src={article.image_url} alt="Spoiler-free article preview" style={{width:'100%',maxWidth:600}}/><h3>{article.preview_title}</h3><p>{article.summary}</p><p><strong>Squad push:</strong> {article.notification_title}{article.notification_body&&<><br/>{article.notification_body}</>}</p></div><p>Private full article preview{dirty?' (unsaved changes)':''}</p><ArticleBody article={article} photo={photo}/>{fixture&&<NextMatchCard match={fixture}/>}<ShareButtons title={article.preview_title} disabled/></>:<form onSubmit={e=>{e.preventDefault();action('save');}}>
  <fieldset disabled={busy||article.state==='published'} className={styles.form}>
