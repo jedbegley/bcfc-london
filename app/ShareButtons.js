@@ -12,7 +12,7 @@ const buttonStyle = {
   fontWeight: "700",
   cursor: "pointer",
 };
-export default function ShareButtons({ title = "BCFC London" }) {
+export default function ShareButtons({ title = "BCFC London", disabled = false }) {
   const [copied, setCopied] = useState(false);
 
   const getUrl = () => window.location.href;
@@ -85,23 +85,23 @@ return (
         flexWrap: "wrap",
       }}
     >
-      <button style={buttonStyle} onClick={shareNative}>
+      <button disabled={disabled} style={buttonStyle} onClick={shareNative}>
         Share
       </button>
 
-      <button style={buttonStyle} onClick={shareWhatsApp}>
+      <button disabled={disabled} style={buttonStyle} onClick={shareWhatsApp}>
         WhatsApp
       </button>
 
-      <button style={buttonStyle} onClick={shareX}>
+      <button disabled={disabled} style={buttonStyle} onClick={shareX}>
         X
       </button>
 
-      <button style={buttonStyle} onClick={shareNative}>
+      <button disabled={disabled} style={buttonStyle} onClick={shareNative}>
         Instagram
       </button>
 
-      <button style={buttonStyle} onClick={copyLink}>
+      <button disabled={disabled} style={buttonStyle} onClick={copyLink}>
         {copied ? "Copied ✓" : "Copy Link"}
       </button>
     </div>

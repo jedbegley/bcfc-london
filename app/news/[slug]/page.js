@@ -1,5 +1,7 @@
 import {notFound} from 'next/navigation';
-import {getPublishedArticle} from '../published';
+import {getPublishedArticle, newsClient} from '../published';
+import {getArticleFixture} from '../articleFixture';
+import NextMatchCard from '../../NextMatchCard';
 import ArticleBody from '../ArticleBody';
 import ShareButtons from '../../ShareButtons';
 export const dynamic='force-dynamic';
@@ -15,5 +17,17 @@ export default async function NewsArticle({params}){
  const {slug}=await params;
  const article=await getPublishedArticle(slug);
  if(!article)notFound();
- return <main style={{background:'#fff',minHeight:'70vh'}}><div style={{maxWidth:880,margin:'auto',padding:'30px 24px 0'}}><a href="/news">← Back to News</a></div><ArticleBody article={article} photo={article.photo_url}/><div style={{maxWidth:880,margin:"auto",padding:24}}><ShareButtons title={article.preview_title}/></div></main>;
+ const fixture=await getArticleFixture(newsClient(),slug);
+ return (
+   <main style={{background:'#fff',minHeight:'70vh'}}>
+     <div style={{maxWidth:880,margin:'auto',padding:'30px 24px 0'}}>
+       <a href="/news">← Back to News</a>
+     </div>
+     <ArticleBody article={article} photo={article.photo_url}/>
+     <div style={{maxWidth:880,margin:'auto',padding:'0 24px 40px'}}>
+       {fixture&&<NextMatchCard match={fixture}/>}
+       <ShareButtons title={article.preview_title}/>
+     </div>
+   </main>
+ );
 }
