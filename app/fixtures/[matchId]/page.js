@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import Image from "next/image";
 import MotmVote from "./MotmVote";
+import NextMatchCard from "../../NextMatchCard";
 import { isWalkover as matchIsWalkover, walkoverOutcome } from "../../fixtureDisplay";
 // Match report page
 const supabase = createClient(
@@ -176,7 +177,7 @@ export default async function PublicMatchReport({ params }) {
     const today = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
     const { data, error: nextMatchError } = await supabase
       .from("matches")
-      .select("opponent, match_date, kickoff_time, venue, venue_details")
+      .select("id, opponent, match_date, kickoff_time, venue, venue_details, availability_open")
       .eq("status", "Upcoming")
       .eq("availability_open", true)
       .gte("match_date", today)
@@ -595,47 +596,7 @@ export default async function PublicMatchReport({ params }) {
 </>)}
 </div>
             </>)}
-        {nextMatch && <div
-  style={{
-    marginTop: "30px",
-    paddingTop: "30px",
-    borderTop: "1px solid #ddd",
-  }}
->
-  <div
-    style={{
-      color: "#e31b23",
-      fontSize: "12px",
-      fontWeight: "900",
-      letterSpacing: "2px",
-      marginBottom: "8px",
-    }}
-  >
-    NEXT MATCH
-  </div>
-
-  <h2 style={{ marginTop: 0 }}>{nextMatch.opponent} — {formatMatchDate(nextMatch.match_date)}</h2>
-
-  <p style={{ marginBottom: "20px" }}>
-  {[formatMatchDate(nextMatch.match_date), formatMatchTime(nextMatch.kickoff_time),
-    nextMatch.venue, nextMatch.venue_details].filter(Boolean).join(" · ")}
-</p>
-
-  <Link
-    href="/dashboard"
-    style={{
-      display: "inline-block",
-      background: "#111",
-      color: "#fff",
-      padding: "13px 20px",
-      borderRadius: "6px",
-      fontWeight: "800",
-      textDecoration: "none",
-    }}
-  >
-    CONFIRM AVAILABILITY →
-  </Link>
-</div>}
+        {nextMatch && <NextMatchCard match={nextMatch} />}
         {Number(matchId) === 8 && !nextMatch && (
           <div style={{ marginTop: "30px", paddingTop: "30px", borderTop: "1px solid #ddd" }}>
             <h2 style={{ color: "#e31b23", fontSize: "14px", letterSpacing: "2px" }}>NEXT MATCH</h2>

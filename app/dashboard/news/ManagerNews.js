@@ -2,16 +2,21 @@
 import {useEffect,useState} from 'react';
 import {supabase} from '../../browserSupabase';
 import ArticleBody from '../../news/ArticleBody';
+import {getArticleFixture} from '../../news/articleFixture';
+import NextMatchCard from '../../NextMatchCard';
+import ShareButtons from '../../ShareButtons';
+import {playerAwardHomepageFeature,usesPlayerAwardHomepageFeature} from '../../news/homepageFeature';
 import {londonInput,approvalISO} from './schedule.mjs';
 import styles from './manager.module.css';
 const empty={internal_title:'',title:'',slug:'',preview_title:'',summary:'',content:'',category:'CLUB NEWS',image_url:'',photo_player_id:'',notification_title:'',notification_body:'',review_due_at:null};
 const date=value=>value?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyle:'long',timeStyle:'short'}).format(new Date(value)):'No review scheduled';
 export default function ManagerNews({id}){
  const [revision,setRevision]=useState(0);
+ const [fixture,setFixture]=useState(null);
  const [status,setStatus]=useState('Checking manager access…'),[allowed,setAllowed]=useState(false),[rows,setRows]=useState([]),[article,setArticle]=useState(null),[saved,setSaved]=useState(null),[players,setPlayers]=useState([]),[due,setDue]=useState(''),[busy,setBusy]=useState(false),[preview,setPreview]=useState(true);
  useEffect(()=>{
   const {data:{subscription}}=supabase.auth.onAuthStateChange(event=>{
-   if(event==='SIGNED_OUT'||event==='SIGNED_IN'){setAllowed(false);setArticle(null);setSaved(null);setRows([]);setPlayers([]);setStatus('Checking manager access…');setRevision(v=>v+1);}
+   if(event==='SIGNED_OUT'||event==='SIGNED_IN'){setAllowed(false);setFixture(null);setArticle(null);setSaved(null);setRows([]);setPlayers([]);setStatus('Checking manager access…');setRevision(v=>v+1);}
   });
   return()=>subscription.unsubscribe();
  },[]);
@@ -31,6 +36,11 @@ export default function ManagerNews({id}){
   load().catch(()=>{if(active)setStatus('Could not load private news. Please refresh.');});
   return()=>{active=false;};
  },[id,revision]);
+ useEffect(()=>{
+  let active=true;
+  getArticleFixture(supabase,article?.slug).then(match=>{if(active)setFixture(match);});
+  return()=>{active=false;};
+ },[article?.slug]);
  const dirty=article&&saved&&(JSON.stringify(article)!==JSON.stringify(saved)||due!==londonInput(saved.review_due_at));
  function field(key,label,multiline=false){return <label className={styles.field} key={key}>{label}{multiline?<textarea rows={key==='content'?18:3} value={article[key]||''} onChange={e=>setArticle({...article,[key]:e.target.value})} required/>:<input value={article[key]||''} onChange={e=>setArticle({...article,[key]:e.target.value})} required/>}</label>;}
  async function action(kind){
@@ -58,12 +68,17 @@ export default function ManagerNews({id}){
   }catch(error){setStatus(error.message||'Action failed. Please refresh and try again.');}finally{setBusy(false);}
  }
  const photo=players.find(p=>String(p.id)===String(article?.photo_player_id))?.photo_url;
+ const homepage=usesPlayerAwardHomepageFeature(article)?playerAwardHomepageFeature(article,photo):null;
  return <main className={styles.page}><a href="/dashboard">← Manager dashboard</a><h1>Private news desk</h1><p role="status">{status}</p>
  {!allowed&&<a href={`/login?next=${encodeURIComponent(id?`/dashboard/news/${id}`:'/dashboard/news')}`}>Sign in</a>}
  {allowed&&!id&&<><p>Schedule a private approval reminder. Articles stay unpublished until you approve them.</p><a href="/dashboard/news/new">Create draft</a>{rows.map(row=><section className={styles.card} key={row.id}><h2><a href={`/dashboard/news/${row.id}`}>{row.internal_title}</a></h2><p>{row.state.replaceAll('_',' ')} · {date(row.review_due_at)}</p><p>{row.published?'Publicly published':'Private — not published'}</p></section>)}</>}
  {allowed&&article&&<><a href="/dashboard/news">All drafts and articles</a><p><strong>{article.state?.replaceAll('_',' ')||'New draft'}</strong> · Approval review: {date(saved.review_due_at)} (UK time)</p><p>Publishing and notifying the squad are separate actions.</p>
  <div className={styles.actions}><button type="button" onClick={()=>setPreview(!preview)}>{preview?'Edit article':'Preview current changes'}</button>{article.state!=='published'&&<><button disabled={busy||!article.id||dirty} onClick={()=>action('publish')}>Approve and publish</button><span>{dirty?'Unsaved changes — save before approval.':''}</span></>}{article.state==='published'&&<><a href={`/news/${article.slug}`}>View published article</a><button disabled={busy||!!article.notification_sent_at||dirty} onClick={()=>action('notify')}>{article.notification_sent_at?'Squad already notified':'Send spoiler-free squad notification'}</button></>}</div>
- {preview?<><div className={styles.card}><h2>Public preview</h2><img src={article.image_url} alt="Spoiler-free article preview" style={{width:'100%',maxWidth:600}}/><h3>{article.preview_title}</h3><p>{article.summary}</p><p><strong>Squad push:</strong> {article.notification_title}{article.notification_body&&<><br/>{article.notification_body}</>}</p></div><p>Private full article preview{dirty?' (unsaved changes)':''}</p><ArticleBody article={article} photo={photo}/></>:<form onSubmit={e=>{e.preventDefault();action('save');}}>
+ {preview?<>{homepage&&<div className={styles.card}>
+ <h2>Homepage after publication</h2>
+ <h3>{homepage.title}</h3>
+ <img src={homepage.image} alt={homepage.imageAlt} style={{width:'100%',maxWidth:410}}/>
+ </div>}<div className={styles.card}><h2>{homepage?'News listing and social preview':'Public preview'}</h2><img src={article.image_url} alt="Spoiler-free article preview" style={{width:'100%',maxWidth:600}}/><h3>{article.preview_title}</h3><p>{article.summary}</p><p><strong>Squad push:</strong> {article.notification_title}{article.notification_body&&<><br/>{article.notification_body}</>}</p></div><p>Private full article preview{dirty?' (unsaved changes)':''}</p><ArticleBody article={article} photo={photo}/>{fixture&&<NextMatchCard match={fixture}/>}<ShareButtons title={article.preview_title} disabled/></>:<form onSubmit={e=>{e.preventDefault();action('save');}}>
  <fieldset disabled={busy||article.state==='published'} className={styles.form}>
  {field('internal_title','Internal title (managers only)')}{field('title','Full article headline')}{field('slug','Public URL slug — keep spoiler-free')}{field('preview_title','Homepage, News and social headline')}{field('summary','Public preview description',true)}{field('image_url','Spoiler-free preview image path')}{field('category','Category')}
  <label className={styles.field}>Player photo inside full article<select value={article.photo_player_id||''} onChange={e=>setArticle({...article,photo_player_id:e.target.value})}><option value="">No player photo</option>{players.map(p=><option key={p.id} value={p.id}>{p.full_name}</option>)}</select></label>

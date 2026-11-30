@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import Image from "next/image";
 import { getNewsArticles } from "./news/articles";
+import { getPublishedArticle } from "./news/published";
+import { playerAwardHomepageFeature, usesPlayerAwardHomepageFeature } from "./news/homepageFeature";
 import {
   clubBadge, displayCompetition, formatMatchDate, formatMatchTime,
   londonToday, opponentInitials, isWalkover, walkoverOutcome,
@@ -47,7 +49,20 @@ export default async function Home() {
         .limit(1).maybeSingle(),
       getNewsArticles(),
     ]);
-  const featuredStory = newsArticles[0];
+  let featuredStory = newsArticles[0];
+  if (featuredStory.slug && usesPlayerAwardHomepageFeature({
+    category: featuredStory.category,
+    image_url: featuredStory.image,
+  })) {
+    try {
+      const article = await getPublishedArticle(featuredStory.slug);
+      if (article) {
+        featuredStory = { ...featuredStory, ...playerAwardHomepageFeature(article, article.photo_url) };
+      }
+    } catch {
+      console.error("Could not load the featured award article");
+    }
+  }
 
   if (resultError) console.error("Error loading latest result:", resultError);
   if (nextError) console.error("Error loading next match:", nextError);
@@ -137,7 +152,7 @@ href={featuredStory.link}
                 style={{ ...styles.latestImage, objectPosition: "center 22%" }} />
             ) : (
               <img className={`latest-image${featuredStory.imageFit === "contain" ? " latest-image--contain" : ""}`} src={featuredStory.image}
-                alt={featuredStory.imageAlt} style={{ ...styles.latestImage, objectFit: featuredStory.imageFit || styles.latestImage.objectFit }} />
+                alt={featuredStory.imageAlt} style={{ ...styles.latestImage, objectFit: featuredStory.imageFit || styles.latestImage.objectFit, objectPosition: featuredStory.imageFit === "cover" ? "center 22%" : undefined }} />
             )
           ) : (
             <img className="latest-image" src="/374fadec-093f-4e7e-9f54-01c06a034caa.jpeg"
