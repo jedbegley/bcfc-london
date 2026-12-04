@@ -2,6 +2,10 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Sue’s Angels, 6 December 2026
+
+- Fixture 15 has a 09:45 meet for the 10:30 kick-off at Clapham Common, Pitch 7. The existing fixture page reads the available squad live. The nets reminder is prepared on the fixture branch and awaits production approval.
+
 ## Kew Antigua MOTM and payment, 22 November
 
 - Current main is `1a6787e267404fd29a83256159af3aef5ff990eb` (PR #39 merged). Live fixture 10 is Completed, 1–5, with no report text, 12 saved stat rows, voting already open and zero votes at audit. Preserve every saved statistic, result and squad row.
