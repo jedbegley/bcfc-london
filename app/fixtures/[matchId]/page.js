@@ -304,6 +304,13 @@ export default async function PublicMatchReport({ params }) {
         </div>
       )}
 
+      {Number(matchId) === 15 && (
+        <div style={styles.previewSquad}>
+          <h2 style={styles.previewSquadHeading}>MATCHDAY INFORMATION</h2>
+          <p style={{ textAlign: "center" }}>🥅 Nets need to go up. Please arrive on time.</p>
+        </div>
+      )}
+
       {squad.length > 0 && (
         <div style={styles.previewSquad}>
           <h2 style={styles.previewSquadHeading}>MATCHDAY SQUAD</h2>
