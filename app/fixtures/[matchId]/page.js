@@ -141,7 +141,7 @@ export default async function PublicMatchReport({ params }) {
   const meet = formatMatchTime(match.meet_time);
   const isThreeLittleBirdsResult = isCompleted && !isWalkover && Number(matchId) === 12;
   const isHaydonsParkResult = isCompleted && !isWalkover && Number(matchId) === 13;
-  const fixturePaymentOpponent = { 11: "East Putney", 12: "Three Little Birds", 13: "Haydons Park", 14: "Barnes Stormers" }[Number(matchId)];
+  const fixturePaymentOpponent = { 11: "East Putney", 12: "Three Little Birds", 13: "Haydons Park", 14: "Barnes Stormers", 15: "Sue’s Angels" }[Number(matchId)];
   let votingCandidates = null;
   if (isThreeLittleBirdsResult || isHaydonsParkResult) {
     const lineupFunction = isHaydonsParkResult
@@ -543,7 +543,7 @@ export default async function PublicMatchReport({ params }) {
 {fixturePaymentOpponent ? (
   <>
     <p style={{ marginBottom: "20px" }}>Please remember to pay your match subs for the {fixturePaymentOpponent} game.</p>
-    {match.sumup_link?.startsWith("https://pay.sumup.com/b2c/") ? (
+    {/^https:\/\/pay\.sumup\.com\/(?:b2c|r\/s)\/[a-z0-9]+$/i.test(match.sumup_link || "") ? (
       <a href={match.sumup_link} target="_blank" rel="noopener noreferrer" style={{
         display: "inline-block", background: "#e31b23", color: "#fff",
         padding: "13px 20px", borderRadius: "6px", fontWeight: "800", textDecoration: "none",
