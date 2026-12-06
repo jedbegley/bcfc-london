@@ -2,6 +2,10 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Guest MOTM winner display, 6 December 2026
+
+- Fixture 15 voting is closed and the award is already saved. Guest winners were hidden by the public squad lookup. Branch `fix/guest-motm-winner` uses a public RPC scoped to awarded winners of closed, completed fixtures. Apply its migration before deploying the UI, after release approval.
+
 ## Sue’s Angels result, 6 December 2026
 
 - Fixture 15 is completed with the match report and player stats entered. The result update uses the Barnes layout and limits MOTM nominations to players with recorded appearances. Confirmed 14 records, including 10 starters.
