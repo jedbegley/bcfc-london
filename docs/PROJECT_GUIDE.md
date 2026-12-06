@@ -2,6 +2,8 @@
 
 Audited 30 October 2026. Recheck live state; `CURRENT_STATUS.md` holds time-sensitive facts. Focused guides: [app notifications](app-notifications.md), [availability alerts](availability-alerts.md), and [deployment checklist](DEPLOYMENT_CHECKLIST.md).
 
+The `get_public_motm_winner` RPC returns only the awarded player’s name for a completed fixture with voting closed. It supports guests while keeping the public squad view and ballot access separate.
+
 ## Stack and routes
 
 Public repository `jedbegley/bcfc-london`, branch `main`. Next.js 15 App Router, React 19, Supabase JS 2, Vercel production domain `https://www.bcfclondon.co.uk`. `package.json` provides `dev`, `build`, `start` (no lint script). `next.config.js` holds a news redirect, private/noindex dashboard-news headers, and public Supabase photo origin. `app/layout.js`, `SiteHeader.js`, `SiteFooter.js` provide the shell.

@@ -16,23 +16,16 @@ export default function MotmVote({ matchId, votingClosed, votingCandidates = nul
   useEffect(() => {
     async function loadVotingUser() {
       if (votingClosed) {
-  const { data: winnerStats } = await supabase
-    .from("match_stats")
-    .select("player_id")
-    .eq("match_id", Number(matchId))
-    .eq("motm", true)
-    .maybeSingle();
+        const { data: winnerPlayer, error } = await supabase
+          .rpc("get_public_motm_winner", { p_match_id: Number(matchId) })
+          .maybeSingle();
 
-  if (winnerStats) {
-    const { data: winnerPlayer } = await supabase
-      .from("public_squad")
-      .select("id, full_name")
-      .eq("id", winnerStats.player_id)
-      .maybeSingle();
+        if (error) console.error("Error loading MOTM winner:", error);
+        setWinner(winnerPlayer || null);
+        setLoading(false);
+        return;
+      }
 
-    setWinner(winnerPlayer || null);
-  }
-}
       const {
         data: { session },
       } = await supabase.auth.getSession();
