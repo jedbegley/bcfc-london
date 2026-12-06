@@ -2,6 +2,11 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Sue’s Angels result, 6 December 2026
+
+- Fixture 15 is completed with the match report and player stats entered. The result update uses the Barnes layout and limits MOTM nominations to players with recorded appearances. Confirmed 14 records, including 10 starters.
+- After release approval, apply `20261206130000_sues_angels_played_motm.sql` and deploy the page before opening voting and saving the match's SumUp link. Preserve the existing result, report, player stats and votes.
+
 ## Kew Antigua MOTM and payment, 22 November
 
 - Current main is `1a6787e267404fd29a83256159af3aef5ff990eb` (PR #39 merged). Live fixture 10 is Completed, 1–5, with no report text, 12 saved stat rows, voting already open and zero votes at audit. Preserve every saved statistic, result and squad row.
