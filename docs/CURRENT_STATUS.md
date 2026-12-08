@@ -8,7 +8,7 @@ Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supa
 - Jed’s 8 December review narrowed PR #50 to the interactive Club Wrapped. The private edition has 25 slides and reflects the latest editorial feedback. The player experience and its unapplied account-link migration were removed from the branch.
 - Jed authorised private staging on 8 December. The draft Vercel build and private Supabase edition are in place. Production deployment, content publication and notifications still await their respective approvals. See the [Wrapped guide](WRAPPED_2026.md).
 - Prior live RLS checks confirmed that ordinary players and anonymous visitors cannot read the draft edition or its private media. Recheck manager sign-in and mobile PWA rendering in the preview.
-- The club result ledger has a documented Porto regulation-score discrepancy. Keep it open for review before publication. Keep private manifests out of Git.
+- The club-only review adds individual award reveals, the three monthly winners, club-record leaderboards, source screenshots and a community thank-you. The year tally tracks the Porto shootout separately. Goal and clean-sheet totals use the 22 matches with agreed scores. Complete 2026 player coverage is unavailable, so a distinct annual player total is omitted. Keep private manifests out of Git.
 
 ## Guest MOTM winner display, 6 December 2026
 

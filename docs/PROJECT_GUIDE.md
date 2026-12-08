@@ -65,3 +65,5 @@ Use `/potm-generic.jpg` for future Player of the Month news and social previews.
 ## 2026 Wrapped
 
 The [Wrapped review and release guide](WRAPPED_2026.md) records the club story renderer, Supabase edition, private media, manager preview, launch controls and verification steps.
+
+The Club Wrapped renderer supports opt-in award, leaderboard, letter, scoreboard and screenshot layouts. Draft content selects those layouts from its slide data. Reduced-motion preferences suppress reveal animations.

@@ -78,7 +78,11 @@ export default function Story({ slides, summary, preview }) {
 
   useEffect(() => {
     header.current?.focus({ preventScroll: true });
-  }, [index]);
+  }, [index, revealed]);
+
+  function reveal() {
+    setRevealed(true);
+  }
 
   useEffect(() => {
     if (!slide?.summary || !summary || preview) return;
@@ -126,6 +130,7 @@ export default function Story({ slides, summary, preview }) {
   const show = !slide.reveal || revealed;
   const media = show ? slide.media : null;
   const photo = media?.type === 'image' && (slide.theme === 'photo' || slide.theme === 'cover');
+  const layout = ['award', 'leaderboard', 'dispatch', 'scoreline', 'screens'].includes(slide.layout) ? slide.layout : '';
   const exit = preview ? '/dashboard' : '/';
   const theme = styles[slide.theme] ?? styles.black;
 
@@ -154,6 +159,8 @@ export default function Story({ slides, summary, preview }) {
       <section
         key={index}
         className={`${styles.slide} ${photo ? styles.withPhoto : ''}`}
+        data-layout={layout}
+        data-reveal={slide.reveal ? (show ? 'open' : 'closed') : undefined}
         onTouchStart={(event) => {
           if (event.touches.length !== 1 || event.target.closest('video, a, button')) return;
           const { clientX: x, clientY: y } = event.touches[0];
@@ -168,8 +175,9 @@ export default function Story({ slides, summary, preview }) {
           <h1 ref={header} tabIndex={-1} className={show && slide.reveal ? styles.revealed : undefined}>
             {show ? slide.title : slide.prompt || 'And the winner is…'}
           </h1>
-          {!show && <button type="button" className={styles.action} onClick={() => setRevealed(true)}>Reveal</button>}
+          {!show && <button type="button" className={styles.action} onClick={reveal}>{slide.revealLabel || 'Reveal'}</button>}
           {show && <>
+            {slide.score && <p className={styles.score}>{slide.score}</p>}
             {slide.body && <p className={styles.body}>{slide.body}</p>}
             {slide.metrics?.length > 0 && <dl className={styles.metrics}>
               {slide.metrics.map(({ value, label }) => <div key={label}>
@@ -180,11 +188,14 @@ export default function Story({ slides, summary, preview }) {
             {media?.type === 'video' && media.src && <video className={styles.media} src={media.src} controls playsInline preload="metadata" aria-label={media.alt || slide.title} />}
             {media?.type === 'image' && !photo && media.src && <a className={styles.document} href={media.src} target="_blank" rel="noreferrer">
               <img className={styles.media} src={media.src} alt={media.alt || ''} />
-              Open full image ↗
+              {media.caption || 'Open full image'} ↗
             </a>}
             {slide.gallery?.length > 0 && <div className={styles.gallery}>
-              {slide.gallery.filter(({ src }) => src).map(({ src, alt }) => (
-                <a key={alt} href={src} target="_blank" rel="noreferrer"><img src={src} alt={alt} loading="lazy" /></a>
+              {slide.gallery.filter(({ src }) => src).map(({ src, alt, caption }) => (
+                <a key={src} href={src} target="_blank" rel="noreferrer">
+                  <img src={src} alt={caption ? '' : alt} loading="lazy" />
+                  {caption && <span>{caption} ↗</span>}
+                </a>
               ))}
             </div>}
             {media && !media.src && <p>Media unavailable.</p>}
@@ -200,7 +211,7 @@ export default function Story({ slides, summary, preview }) {
         <span aria-live="polite">{index + 1} / {slides.length}</span>
         {last
           ? <button type="button" onClick={() => go(0)}>Replay</button>
-          : <button type="button" onClick={() => show ? go(index + 1) : setRevealed(true)} aria-label={show ? 'Next slide' : 'Reveal'}>{show ? '→' : 'Reveal'}</button>}
+          : <button type="button" onClick={() => show ? go(index + 1) : reveal()} aria-label={show ? 'Next slide' : 'Reveal'}>{show ? '→' : 'Reveal'}</button>}
       </footer>
     </main>
   );
