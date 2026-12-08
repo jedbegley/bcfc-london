@@ -11,6 +11,7 @@ export default function VisitTracker() {
   useEffect(() => {
     async function recordVisit() {
       if (
+  pathname === "/wrapped" ||
   pathname.startsWith("/dashboard") ||
   pathname.startsWith("/login") ||
   pathname.startsWith("/register") ||

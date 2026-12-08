@@ -16,12 +16,12 @@ export function buildSnapshots({ fixtures, profiles, appearances, stats, votes }
   const links = new Map();
   const userCounts = new Map();
   for (const profile of profiles) {
-    if (profile.approved && !profile.is_guest && profile.user_id) {
+    if (!profile.is_guest && profile.user_id) {
       userCounts.set(profile.user_id, (userCounts.get(profile.user_id) ?? 0) + 1);
     }
   }
   for (const profile of profiles) {
-    if (!profile.approved || profile.is_guest || userCounts.get(profile.user_id) !== 1) continue;
+    if (profile.is_guest || userCounts.get(profile.user_id) !== 1) continue;
     owners.set(profile.id, profile.full_name.trim().split(/\s+/)[0]);
     for (const id of [profile.id, ...(profile.confirmed_alias_ids ?? [])]) {
       if (links.has(id)) throw new Error('A player identity maps to more than one account.');

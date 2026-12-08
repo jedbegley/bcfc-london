@@ -53,7 +53,7 @@ export async function GET(request) {
   let player = null;
   if (user) {
     const { data: profiles, error: profileError } = await supabase.from('Players')
-      .select('id').eq('user_id', user.id).eq('approved', true).not('is_guest', 'is', true).limit(2);
+      .select('id').eq('user_id', user.id).not('is_guest', 'is', true).limit(2);
     if (profileError) return reply({}, 503);
     if (profiles.length === 1) {
       const { data: row, error: snapshotError } = await supabase.from('wrapped_player_snapshots')

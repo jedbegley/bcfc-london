@@ -115,3 +115,4 @@
 .banner { background: #a60f2a; color: #fff7e8; padding: 1.25rem; margin: 0 auto 1rem; border-radius: .65rem; }
 .banner h2 { margin: 0 0 .55rem; font-size: clamp(1.3rem, 4vw, 2rem); }
 .banner a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; margin-right: 1.25rem; font-weight: 750; }
+:global(body):has(.shell), :global(body):has(.waiting) { overflow: hidden; }

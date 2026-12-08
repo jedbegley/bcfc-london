@@ -28,12 +28,13 @@ test('edition, account snapshots and referenced media respect the release and ow
     grant select on storage.objects to anon, authenticated;
   `);
   await db.exec(await readFile(new URL('../supabase/migrations/20261208190000_wrapped_2026.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../supabase/migrations/20261208211000_wrapped_account_link.sql', import.meta.url), 'utf8'));
   const manager = '00000000-0000-0000-0000-000000000001';
   const player = '00000000-0000-0000-0000-000000000002';
   const inactive = '00000000-0000-0000-0000-000000000003';
   await db.exec(`
     insert into public."Players" values
-    (1,'${manager}',true,false,true),(2,'${player}',true,false,false),(3,'${inactive}',false,true,false);
+    (1,'${manager}',true,false,true),(2,'${player}',false,false,false),(3,'${inactive}',false,true,false);
     insert into public.wrapped_editions (edition,club) values
     (2026,'{"slides":[{"media":{"object":"video.mp4"},"gallery":[{"object":"photo.webp"}]}]}');
     insert into public.wrapped_player_snapshots values

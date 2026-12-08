@@ -8,6 +8,7 @@ import styles from './wrapped.module.css';
 
 export default function WrappedEntry({ view }) {
   const [result, setResult] = useState(null);
+  const [signedIn, setSignedIn] = useState(false);
   const preview = view.startsWith('preview');
 
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function WrappedEntry({ view }) {
       const controller = new AbortController();
       request = controller;
       setResult(null);
+      setSignedIn(Boolean(session));
       try {
         const headers = session ? { Authorization: `Bearer ${session.access_token}` } : {};
         const response = await fetch(`/api/wrapped?view=${encodeURIComponent(view)}`, { headers, signal: controller.signal, cache: 'no-store' });
@@ -40,11 +42,13 @@ export default function WrappedEntry({ view }) {
     };
   }, [view]);
 
+  const needsLogin = (preview || view === 'player') && !signedIn;
+  const login = '/login?next=' + encodeURIComponent('/wrapped?view=' + view);
   if (!result || result.unavailable) return (
     <main className={styles.waiting}>
       <img src="/icons/bcfc-192.png" alt="BCFC London" width="74" height="74" />
       <h1>{result ? 'Wrapped is unavailable' : 'Loading Wrapped…'}</h1>
-      {result && <a href={preview || view === 'player' ? '/login' : '/'}>{preview || view === 'player' ? 'Sign in' : 'Back to BCFC London'}</a>}
+      {result && <a href={needsLogin ? login : signedIn ? '/dashboard' : '/'}>{needsLogin ? 'Sign in' : signedIn ? 'Return to the dashboard' : 'Back to BCFC London'}</a>}
     </main>
   );
 

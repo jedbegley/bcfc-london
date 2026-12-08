@@ -77,7 +77,7 @@ export default function Story({ slides, summary, player, eligible, preview }) {
   }
 
   useEffect(() => {
-    if (index > 0) header.current?.focus({ preventScroll: true });
+    header.current?.focus({ preventScroll: true });
   }, [index]);
 
   useEffect(() => {

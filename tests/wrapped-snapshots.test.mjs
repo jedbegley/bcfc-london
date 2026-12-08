@@ -4,7 +4,7 @@ import { buildSnapshots } from '../scripts/build-wrapped-snapshots.mjs';
 import { playerSlides } from '../app/wrapped/playerSlides.mjs';
 
 const fixture = { id: 1, match_date: '2026-09-13', status: 'Completed', our_score: 2, opponent_score: 1, motm_voting_closed: true, lineup_verified: true };
-const owner = { id: 1, user_id: 'owner', approved: true, full_name: 'Alex Example', confirmed_alias_ids: [2] };
+const owner = { id: 1, user_id: 'owner', approved: false, full_name: 'Alex Example', confirmed_alias_ids: [2] };
 const guest = { id: 2, is_guest: true };
 const unused = { id: 3, user_id: 'unused', approved: true, full_name: 'Unused Example' };
 const input = {
