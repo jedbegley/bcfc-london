@@ -17,7 +17,7 @@
 }
 .shell {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overscroll-behavior: contain;
 }
@@ -25,7 +25,7 @@
 .cream { background: #f2e4cc; color: #26151b; }
 .black, .photo, .cover { background: #151012; }
 .gold { background: #251b13; color: #ffe1a6; }
-.top, .controls, .stories {
+.top, .controls {
   width: min(100%, 72rem);
   margin: 0 auto;
   padding: .7rem clamp(1rem, 4vw, 2.5rem);
@@ -33,7 +33,7 @@
 .progress { display: flex; gap: 3px; }
 .progress span { flex: 1; min-width: 0; background: currentColor; opacity: .23; height: 3px; border-radius: 4px; }
 .progress span[data-active="true"] { opacity: .94; }
-.masthead, .controls, .stories { display: flex; align-items: center; gap: .75rem; }
+.masthead, .controls { display: flex; align-items: center; gap: .75rem; }
 .masthead { margin-top: .75rem; }
 .masthead span, .label { font-size: .74rem; letter-spacing: .17em; text-transform: uppercase; font-weight: 800; }
 .masthead a { margin-left: auto; font-size: 1.8rem; min-width: 44px; min-height: 44px; text-align: center; text-decoration: none; color: inherit; }
@@ -101,8 +101,7 @@
 .action { margin: .35rem .5rem .35rem 0; }
 .controls { justify-content: space-between; }
 .controls button:disabled { opacity: .3; cursor: default; }
-.stories { flex-wrap: wrap; justify-content: center; font-size: .85rem; }
-.stories a, .waiting a { color: inherit; }
+.waiting a { color: inherit; }
 .revealed { animation: reveal .55s ease-out both; }
 @keyframes enter { from { opacity: .15; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes reveal { from { opacity: .2; transform: scale(.92); } to { opacity: 1; transform: none; } }

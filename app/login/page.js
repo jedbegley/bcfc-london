@@ -6,7 +6,7 @@ import {supabase} from "../browserSupabase";
 function destination(){
  const next=new URLSearchParams(window.location.search).get('next');
  const news = /^\/dashboard\/news(?:\/(?:[0-9]+|new))?$/;
- const wrapped = /^\/wrapped\?view=(?:player|preview|preview-player|preview-example)$/;
+ const wrapped = /^\/wrapped\?view=preview$/;
  return next && (news.test(next) || wrapped.test(next)) ? next : '/dashboard';
 }
 export default function LoginPage() {

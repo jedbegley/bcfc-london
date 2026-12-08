@@ -3,13 +3,12 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../browserSupabase';
 import Story from './Story';
-import { playerSlides } from './playerSlides.mjs';
 import styles from './wrapped.module.css';
 
 export default function WrappedEntry({ view }) {
   const [result, setResult] = useState(null);
   const [signedIn, setSignedIn] = useState(false);
-  const preview = view.startsWith('preview');
+  const preview = view === 'preview';
 
   useEffect(() => {
     let request;
@@ -42,7 +41,7 @@ export default function WrappedEntry({ view }) {
     };
   }, [view]);
 
-  const needsLogin = (preview || view === 'player') && !signedIn;
+  const needsLogin = preview && !signedIn;
   const login = '/login?next=' + encodeURIComponent('/wrapped?view=' + view);
   if (!result || result.unavailable) return (
     <main className={styles.waiting}>
@@ -52,11 +51,5 @@ export default function WrappedEntry({ view }) {
     </main>
   );
 
-  const story = result.player ? playerSlides(result.player) : result.club;
-  return <Story
-    {...story}
-    preview={preview}
-    eligible={result.eligible}
-    player={Boolean(result.player)}
-  />;
+  return <Story {...result.club} preview={preview} />;
 }

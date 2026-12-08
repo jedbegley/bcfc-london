@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import WrappedEntry from './WrappedEntry';
 
 export const metadata = {
@@ -7,5 +8,7 @@ export const metadata = {
 
 export default async function WrappedPage({ searchParams }) {
   const { view } = await searchParams;
+  if (view === 'preview-player' || view === 'preview-example') redirect('/wrapped?view=preview');
+  if (view === 'player') redirect('/wrapped');
   return <WrappedEntry key={view ?? 'club'} view={view ?? 'club'} />;
 }

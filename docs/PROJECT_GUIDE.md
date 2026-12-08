@@ -64,4 +64,4 @@ Use `/potm-generic.jpg` for future Player of the Month news and social previews.
 
 ## 2026 Wrapped
 
-The [Wrapped review and release guide](WRAPPED_2026.md) records the shared story renderer, Supabase edition and own-only snapshots, private media, manager preview, launch controls and verification steps.
+The [Wrapped review and release guide](WRAPPED_2026.md) records the club story renderer, Supabase edition, private media, manager preview, launch controls and verification steps.

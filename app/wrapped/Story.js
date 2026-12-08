@@ -58,7 +58,7 @@ async function summaryFile(summary) {
   return new File([blob], 'bcfc-london-wrapped-2026.png', { type: 'image/png' });
 }
 
-export default function Story({ slides, summary, player, eligible, preview }) {
+export default function Story({ slides, summary, preview }) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
@@ -126,7 +126,7 @@ export default function Story({ slides, summary, player, eligible, preview }) {
   const show = !slide.reveal || revealed;
   const media = show ? slide.media : null;
   const photo = media?.type === 'image' && (slide.theme === 'photo' || slide.theme === 'cover');
-  const exit = player ? (preview ? '/wrapped?view=preview' : '/wrapped') : (preview ? '/dashboard' : '/');
+  const exit = preview ? '/dashboard' : '/';
   const theme = styles[slide.theme] ?? styles.black;
 
   return (
@@ -202,10 +202,6 @@ export default function Story({ slides, summary, player, eligible, preview }) {
           ? <button type="button" onClick={() => go(0)}>Replay</button>
           : <button type="button" onClick={() => show ? go(index + 1) : setRevealed(true)} aria-label={show ? 'Next slide' : 'Reveal'}>{show ? '→' : 'Reveal'}</button>}
       </footer>
-      {!player && (eligible || preview) && <nav className={styles.stories} aria-label="Wrapped experiences">
-        {eligible && <a href={preview ? '/wrapped?view=preview-player' : '/wrapped?view=player'}>{preview ? 'Preview your Player Wrapped' : 'Discover your Player Wrapped'}</a>}
-        {preview && <a href="/wrapped?view=preview-example">Preview an example player</a>}
-      </nav>}
     </main>
   );
 }

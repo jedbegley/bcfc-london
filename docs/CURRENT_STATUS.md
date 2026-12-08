@@ -5,10 +5,10 @@ Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supa
 ## 2026 Wrapped, 8 December 2026
 
 - Production homepage returned HTTP 200. GitHub reports Vercel success for main at `329288e7347e08c6f6750d0906c08d0fd9ab971d`. Direct Vercel access to the project and deployment was unavailable. Existing fixture and handover PRs remain independent of Wrapped.
-- `feature/wrapped-2026` contains the interactive story routes, ownership and manager policy, snapshot builder and release-gated links. The approved target for review and launch remains the 19 December social, subject to completed review and explicit approval.
-- The current Supabase plan rejected creation of an isolated branch. Jed authorised private staging on 8 December. The draft Vercel build and private Supabase staging are in place. Production deployment, content publication and notifications still await their respective approvals. The account lookup follows the existing dashboard because the legacy approval bit is unset for ordinary registered users. The separate linked-account policy migration remains pending specific release approval. Follow [the Wrapped guide](WRAPPED_2026.md) for review, appearance evidence and rollout.
-- Vercel builds the draft branch preview from PR #50. Live RLS checks confirmed that ordinary players and anonymous users cannot see the draft, snapshots or private media and that the manager can access all three. Local Chromium traversed the 25-slide club deck and an illustrative player story against a fixture backend; physical phone and deployed manager sign-in remain to be verified.
-- The club result ledger has a documented Porto regulation-score discrepancy. Several current-season fixtures lack reliable appearance coverage, so player totals remain review items. Keep private manifests and snapshot exports out of Git.
+- Jed’s 8 December review narrowed PR #50 to the interactive Club Wrapped. The private edition has 25 slides and reflects the latest editorial feedback. The player experience and its unapplied account-link migration were removed from the branch.
+- Jed authorised private staging on 8 December. The draft Vercel build and private Supabase edition are in place. Production deployment, content publication and notifications still await their respective approvals. See the [Wrapped guide](WRAPPED_2026.md).
+- Prior live RLS checks confirmed that ordinary players and anonymous visitors cannot read the draft edition or its private media. Recheck manager sign-in and mobile PWA rendering in the preview.
+- The club result ledger has a documented Porto regulation-score discrepancy. Keep it open for review before publication. Keep private manifests out of Git.
 
 ## Guest MOTM winner display, 6 December 2026
 
