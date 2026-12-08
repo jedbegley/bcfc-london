@@ -1,5 +1,6 @@
 "use client";
 
+import WrappedLinks from "../wrapped/WrappedLinks";
 import { useEffect, useState } from "react";
 import {supabase} from "../browserSupabase";
 import AvailabilityAlerts from "./AvailabilityAlerts";
@@ -228,6 +229,7 @@ if (user) {
   return (
     <main style={styles.page}>
       <div style={styles.dashboard}>
+        <WrappedLinks />
         <div style={styles.label}>PLAYER PORTAL</div>
 
         <h1 style={styles.title}>Welcome to BCFC London</h1>

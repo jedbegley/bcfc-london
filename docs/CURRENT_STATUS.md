@@ -2,6 +2,13 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## 2026 Wrapped, 8 December 2026
+
+- Production homepage returned HTTP 200. GitHub reports Vercel success for main at `329288e7347e08c6f6750d0906c08d0fd9ab971d`. Direct Vercel access to the project and deployment was unavailable. Existing fixture and handover PRs remain independent of Wrapped.
+- `feature/wrapped-2026` contains the interactive story routes, ownership and manager policy, snapshot builder and release-gated links. The approved target for review and launch remains the 19 December social, subject to completed review and explicit approval.
+- The current Supabase plan rejected creation of an isolated branch. Production schema, content publication and notifications await their respective approvals. Follow [the Wrapped guide](WRAPPED_2026.md) for review, appearance evidence and rollout.
+- The club result ledger has a documented Porto regulation-score discrepancy. Several current-season fixtures lack reliable appearance coverage, so player totals remain review items. Keep private manifests and snapshot exports out of Git.
+
 ## Guest MOTM winner display, 6 December 2026
 
 - Fixture 15 voting is closed and the award is already saved. Guest winners were hidden by the public squad lookup. Branch `fix/guest-motm-winner` uses a public RPC scoped to awarded winners of closed, completed fixtures. Apply its migration before deploying the UI, after release approval.

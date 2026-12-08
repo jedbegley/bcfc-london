@@ -1,3 +1,4 @@
+import WrappedLinks from "./wrapped/WrappedLinks";
 import { createClient } from "@supabase/supabase-js";
 import Image from "next/image";
 import { getNewsArticles } from "./news/articles";
@@ -114,6 +115,7 @@ export default async function Home() {
 
   return (
     <main style={styles.page}>
+      <WrappedLinks />
 
 
       <section className="hero-section" style={styles.hero}>
