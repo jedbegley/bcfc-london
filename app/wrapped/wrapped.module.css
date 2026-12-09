@@ -243,3 +243,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ringingPhone { animation: none; }
 }
+
+@media (max-height: 650px) {
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) {
+    padding-block: .65rem;
+  }
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .label {
+    margin-bottom: .55rem;
+  }
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics dd {
+    font-size: clamp(4rem, min(25vw, 20dvh), 9rem);
+  }
+}
