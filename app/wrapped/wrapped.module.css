@@ -255,3 +255,20 @@
     font-size: clamp(4rem, min(25vw, 20dvh), 9rem);
   }
 }
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .slide[data-photo-framing="full"] {
+    align-content: start;
+    gap: 1rem;
+  }
+  .slide[data-photo-framing="full"] .background {
+    position: static;
+    height: auto;
+    max-height: 34svh;
+    object-fit: contain;
+    z-index: auto;
+  }
+  .slide[data-photo-framing="full"]::after {
+    content: none;
+  }
+}

@@ -160,6 +160,7 @@ export default function Story({ slides, summary, preview, exitTo }) {
         key={index}
         className={`${styles.slide} ${photo ? styles.withPhoto : ''}`}
         data-layout={layout}
+        data-photo-framing={photo && media.framing === 'full' ? 'full' : undefined}
         data-reveal={slide.reveal ? (show ? 'open' : 'closed') : undefined}
         onTouchStart={(event) => {
           if (event.touches.length !== 1 || event.target.closest('video, a, button')) return;

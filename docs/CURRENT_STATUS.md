@@ -2,6 +2,11 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped mobile photo framing, 9 December 2026
+
+- Production is at `6cfbeb2170a479a12cd38ef2eec248ac6ddaa87d` (PR #53). The club edition remains unpublished.
+- An individual slide can now opt into full photo framing on small portrait screens through its private media metadata. The photo displays above the content, with the desktop background treatment preserved. This fix awaits production approval.
+
 ## Wrapped final statistics additions, 9 December 2026
 
 - Production is at `392c90c645df50c10901d75667b2c1c92eaeaa50` (PR #52). The manager still controls publication and sends the announcement separately.
