@@ -2,6 +2,19 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped launch integration, 9 December 2026
+
+- Draft PR #50 adds the release-gated homepage article and crest cover, dashboard shortcut and manager controls. The release-control migration is pending production approval. The feature branch preview continues to use the existing private edition.
+- Keep the edition unpublished until the manager releases it. Use the existing news announcement selector after checking the published website and PWA.
+
+## 2026 Wrapped, 8 December 2026
+
+- Production homepage returned HTTP 200. GitHub reports Vercel success for main at `329288e7347e08c6f6750d0906c08d0fd9ab971d`. Direct Vercel access to the project and deployment was unavailable. Existing fixture and handover PRs remain independent of Wrapped.
+- Jed’s 8 December review narrowed PR #50 to the interactive Club Wrapped. The private edition has 25 slides and reflects the latest editorial feedback. The player experience and its unapplied account-link migration were removed from the branch.
+- Jed authorised private staging on 8 December. The draft Vercel build and private Supabase edition are in place. Production deployment, content publication and notifications still await their respective approvals. See the [Wrapped guide](WRAPPED_2026.md).
+- Prior live RLS checks confirmed that ordinary players and anonymous visitors cannot read the draft edition or its private media. Recheck manager sign-in and mobile PWA rendering in the preview.
+- The club-only review adds individual award reveals, the three monthly winners, club-record leaderboards, source screenshots and a community thank-you. The year tally tracks the Porto shootout separately. Goal and clean-sheet totals use the 22 matches with agreed scores. Complete 2026 player coverage is unavailable, so a distinct annual player total is omitted. Keep private manifests out of Git.
+
 ## Guest MOTM winner display, 6 December 2026
 
 - Fixture 15 voting is closed and the award is already saved. Guest winners were hidden by the public squad lookup. Branch `fix/guest-motm-winner` uses a public RPC scoped to awarded winners of closed, completed fixtures. Apply its migration before deploying the UI, after release approval.

@@ -61,3 +61,9 @@ Verified 30 October: public route HTTP responses, tables/RLS, active cron/functi
 Fixture 10 (Kew Antigua, 22 November 2026): the prepared MOTM fix uses saved `match_stats` appearances, including the confirmed substitute, for both the picker and a restrictive database insert policy. Its existing payment button reads the fixture-specific `matches.sumup_link`. See CURRENT_STATUS for release status.
 
 Use `/potm-generic.jpg` for future Player of the Month news and social previews. It follows the October design with the original club crest, stadium floodlights, textured red and black background, and cream and gold lettering. Keep the artwork free of dates and winner details, and put the month in the spoiler-free preview headline. When an award using this asset is the latest published story, the homepage feature reads its full headline and player photo through the published-only article RPC. The manager draft preview shows the homepage treatment separately. The app announcement still uses the separate notification title.
+
+## 2026 Wrapped
+
+The [Wrapped review and release guide](WRAPPED_2026.md) records the club story renderer, Supabase edition, private media, manager preview, launch controls and verification steps.
+
+The Club Wrapped renderer supports opt-in award, leaderboard, letter, scoreboard and screenshot layouts. Draft content selects those layouts from its slide data. Reduced-motion preferences suppress reveal animations.

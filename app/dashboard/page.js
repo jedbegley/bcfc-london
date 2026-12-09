@@ -1,5 +1,7 @@
 "use client";
 
+import WrappedAdmin from "./WrappedAdmin";
+import WrappedLinks from "../wrapped/WrappedLinks";
 import { useEffect, useState } from "react";
 import {supabase} from "../browserSupabase";
 import AvailabilityAlerts from "./AvailabilityAlerts";
@@ -228,6 +230,7 @@ if (user) {
   return (
     <main style={styles.page}>
       <div style={styles.dashboard}>
+        <WrappedLinks />
         <div style={styles.label}>PLAYER PORTAL</div>
 
         <h1 style={styles.title}>Welcome to BCFC London</h1>
@@ -466,6 +469,7 @@ if (user) {
 
   <PushPreferences />
   {isAdmin && <section style={{padding:24,marginTop:24,border:"1px solid #ddd",borderRadius:12}}><h2>News publishing</h2><p>Review, edit and approve scheduled articles privately.</p><a href="/dashboard/news">Open private news desk →</a></section>}
+  {isAdmin && <WrappedAdmin />}
   {isAdmin && <PushAdmin />}
   {isAdmin && <FixtureAvailabilityControls />}
   {isAdmin && !currentMatch && <p><a href="/dashboard/players" style={{ color: "#e31b23" }}>Squad admin →</a></p>}
