@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import {supabase} from "../browserSupabase";
 import {formatMatchDate} from '../fixtureDisplay';
+import {wrappedArticle} from '../wrapped/release';
 const button={background:'#e31b23',color:'#fff',border:0,borderRadius:6,padding:'12px 16px',fontWeight:700,cursor:'pointer'};
 const date=value=>value?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'Not recorded yet';
 export default function PushAdmin(){
@@ -36,13 +37,20 @@ export default function PushAdmin(){
  }
  const story=stories.find(s=>s.url===selectedStory),fixture=fixtures.find(f=>String(f.id)===selectedFixture);
  const newsTarget=story?.url.split('/').pop();
+ const wrappedAnnouncement=newsTarget===wrappedArticle.slug;
+ const newsTitle=wrappedAnnouncement?'Your 2026 Club Wrapped is here 🔴⚪':'New club news';
+ const newsBody=wrappedAnnouncement?'From Clapham Common to Downing Street. Relive the goals, the awards and the moments that made our year.':story?.title;
  return <section style={{background:'#fafafa',border:'1px solid #ddd',borderRadius:12,padding:24,marginTop:24,textAlign:'left'}}>
   <h2 style={{marginTop:0}}>Notify players</h2>
   <p>Announcements are sent only when you press a button and confirm. Publishing news or adding a fixture sends nothing automatically.</p>
   <p><strong>{devices} subscribed device{devices===1?'':'s'}</strong> · {usage.filter(p=>p.last_app_use).length} players with recorded app use</p>
   {!enabled&&<p style={{borderLeft:'4px solid #e31b23',paddingLeft:12}}>Squad announcements are paused until the first phone notification test is confirmed. Use “Send me a test notification” above.</p>}
   <label style={{display:'block',fontWeight:700,marginTop:20}}>News story<select value={selectedStory} onChange={e=>setSelectedStory(e.target.value)} style={{display:'block',width:'100%',maxWidth:'100%',padding:10,margin:'10px 0'}}><option value="">Choose a published story</option>{stories.map(s=><option key={s.url} value={s.url}>{s.title}</option>)}</select></label>
-  <button style={button} disabled={busy||!enabled||!story||announced('news',newsTarget)} onClick={()=>send('news',newsTarget,'New club news',story.title)}>{announced('news',newsTarget)?'Story already announced':'Notify players of this story'}</button>
+  {wrappedAnnouncement && <div style={{margin:'12px 0',padding:12,border:'1px solid #ddd',borderRadius:8}}>
+   <strong>{newsTitle}</strong>
+   <p style={{margin:'4px 0 0'}}>{newsBody}</p>
+  </div>}
+  <button style={button} disabled={busy||!enabled||!story||announced('news',newsTarget)} onClick={()=>send('news',newsTarget,newsTitle,newsBody)}>{announced('news',newsTarget)?'Story already announced':'Notify players of this story'}</button>
   <label style={{display:'block',fontWeight:700,marginTop:24}}>Fixture<select value={selectedFixture} onChange={e=>setSelectedFixture(e.target.value)} style={{display:'block',width:'100%',padding:10,margin:'10px 0'}}><option value="">Choose a fixture</option>{fixtures.map(f=><option key={f.id} value={f.id}>{formatMatchDate(f.match_date)} · {f.opponent} · {f.status}{f.status==='Upcoming'&&!f.availability_open?' · Availability closed':''}</option>)}</select></label>
   <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
    <button style={button} disabled={busy||!enabled||!fixture||fixture.status!=='Upcoming'||!fixture.availability_open||announced('availability',fixture?.id)} onClick={()=>send('availability',fixture.id,'Availability is open',`Please update your availability for ${fixture.opponent} on ${formatMatchDate(fixture.match_date)}.`)}>Notify players: availability open</button>
