@@ -2,6 +2,14 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped final statistics additions, 9 December 2026
+
+- Production is at `392c90c645df50c10901d75667b2c1c92eaeaa50` (PR #52). The manager still controls publication and sends the announcement separately.
+- The private edition has two additional slides immediately after the calendar-year totals. The original slide data and summary were verified unchanged. Private source evidence and slide copy stay outside Git.
+- The distinct-player figure is a verified minimum. Use dated match records and reports for actual appearances, including identifiable guests and friendly appearances. Do not count selection alone or combine full-season totals.
+- The matchday tally groups explicit same-day withdrawals or no-shows by fixture date. Exclude messages about ordinary lateness, potential absences alone, and matches that were not played.
+- The new visual treatments are on `feature/wrapped-final-stats` for manager review. Production deployment and publication require separate approval.
+
 ## Wrapped launch integration, 9 December 2026
 
 - Draft PR #50 adds the release-gated homepage article and crest cover, dashboard shortcut and manager controls. The release-control migration is pending production approval. The feature branch preview continues to use the existing private edition.

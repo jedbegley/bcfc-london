@@ -130,7 +130,7 @@ export default function Story({ slides, summary, preview, exitTo }) {
   const show = !slide.reveal || revealed;
   const media = show ? slide.media : null;
   const photo = media?.type === 'image' && (slide.theme === 'photo' || slide.theme === 'cover');
-  const layout = ['award', 'leaderboard', 'dispatch', 'scoreline', 'screens'].includes(slide.layout) ? slide.layout : '';
+  const layout = ['award', 'leaderboard', 'dispatch', 'scoreline', 'screens', 'feature-stat', 'panic-stat'].includes(slide.layout) ? slide.layout : '';
   const exit = preview ? '/dashboard' : exitTo;
   const theme = styles[slide.theme] ?? styles.black;
 
@@ -171,6 +171,7 @@ export default function Story({ slides, summary, preview, exitTo }) {
       >
         {photo && media.src && <img className={styles.background} src={media.src} alt={media.alt || ''} />}
         <div className={styles.panel}>
+          {layout === 'panic-stat' && <span className={styles.ringingPhone} aria-hidden="true">☎</span>}
           {slide.label && <p className={styles.label}>{slide.label}</p>}
           <h1 ref={header} tabIndex={-1} className={show && slide.reveal ? styles.revealed : undefined}>
             {show ? slide.title : slide.prompt || 'And the winner is…'}
@@ -182,7 +183,10 @@ export default function Story({ slides, summary, preview, exitTo }) {
             {slide.metrics?.length > 0 && <dl className={styles.metrics}>
               {slide.metrics.map(({ value, label }) => <div key={label}>
                 <dt>{label}</dt>
-                <dd aria-label={String(value)}><Counter value={value} /></dd>
+                <dd aria-label={slide.metricPrefix ? `${slide.metricPrefix} ${value}` : String(value)}>
+                  {slide.metricPrefix && <span className={styles.metricPrefix} aria-hidden="true">{slide.metricPrefix}</span>}
+                  <Counter value={value} />
+                </dd>
               </div>)}
             </dl>}
             {media?.type === 'video' && media.src && <video className={styles.media} src={media.src} controls playsInline preload="metadata" aria-label={media.alt || slide.title} />}

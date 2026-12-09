@@ -175,3 +175,83 @@
 .launchButton:disabled { opacity: .5; cursor: default; }
 .launchAdmin { padding: 1.5rem; margin-top: 1.5rem; border: 1px solid #ddd; border-radius: .75rem; text-align: left; }
 .launchAdmin details { margin-block: 1rem; }
+
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .panel {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .panel h1 {
+  font-size: clamp(2.1rem, 6vw, 5.7rem);
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics {
+  width: min(100%, 36rem);
+  margin: .2rem 0;
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics div {
+  border: 0;
+  padding: 0;
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics dd {
+  font-size: clamp(5rem, min(28vw, 23dvh), 13rem);
+  letter-spacing: -.075em;
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics dt {
+  font-size: clamp(1.1rem, 3vw, 1.65rem);
+  text-wrap: balance;
+}
+.slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .body {
+  order: 1;
+  margin: .7rem 0 0;
+  font-size: clamp(.88rem, 2vw, 1.1rem);
+}
+.metricPrefix {
+  display: block;
+  font-size: .9rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: .45rem 0 .15rem;
+}
+.slide[data-layout="feature-stat"]::before {
+  opacity: .18;
+  background: radial-gradient(ellipse at 50% 80%, #b4112b, transparent 64%),
+    repeating-linear-gradient(135deg, transparent 0 3rem, currentColor 3.02rem 3.08rem);
+}
+.slide[data-layout="panic-stat"]::before {
+  opacity: .34;
+  background: repeating-linear-gradient(-40deg, transparent 0 10px, #ffe1a6 10px 17px)
+    center bottom / 100% .45rem no-repeat,
+    radial-gradient(ellipse at 50% 40%, #ff573b, transparent 68%);
+}
+.ringingPhone {
+  display: grid;
+  place-items: center;
+  width: clamp(2.6rem, 8vw, 4rem);
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: #ffe1a6;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  margin: 0 0 .55rem;
+  animation: phoneRing .55s ease-in-out .15s 3;
+}
+@keyframes phoneRing {
+  25% { transform: rotate(-13deg); }
+  75% { transform: rotate(13deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ringingPhone { animation: none; }
+}
+
+@media (max-height: 650px) {
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) {
+    padding-block: .65rem;
+  }
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .label {
+    margin-bottom: .55rem;
+  }
+  .slide:is([data-layout="feature-stat"], [data-layout="panic-stat"]) .metrics dd {
+    font-size: clamp(4rem, min(25vw, 20dvh), 9rem);
+  }
+}
