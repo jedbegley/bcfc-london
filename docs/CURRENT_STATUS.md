@@ -5,7 +5,7 @@ Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supa
 ## Wrapped mobile photo framing, 9 December 2026
 
 - Production is at `6cfbeb2170a479a12cd38ef2eec248ac6ddaa87d` (PR #53). The club edition remains unpublished.
-- An individual slide can now opt into full photo framing on small portrait screens through its private media metadata. The photo displays above the content, with the desktop background treatment preserved. This fix awaits production approval.
+- An individual slide can now opt into a left-aligned background crop on small portrait screens through its private media metadata. The full-bleed layout and desktop crop are preserved. This fix awaits production approval.
 
 ## Wrapped final statistics additions, 9 December 2026
 
