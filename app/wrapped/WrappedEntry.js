@@ -5,7 +5,7 @@ import { supabase } from '../browserSupabase';
 import Story from './Story';
 import styles from './wrapped.module.css';
 
-export default function WrappedEntry({ view }) {
+export default function WrappedEntry({ view, exitTo }) {
   const [result, setResult] = useState(null);
   const [signedIn, setSignedIn] = useState(false);
   const preview = view === 'preview';
@@ -51,5 +51,5 @@ export default function WrappedEntry({ view }) {
     </main>
   );
 
-  return <Story {...result.club} preview={preview} />;
+  return <Story {...result.club} preview={preview} exitTo={exitTo} />;
 }

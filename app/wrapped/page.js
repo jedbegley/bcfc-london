@@ -7,8 +7,8 @@ export const metadata = {
 };
 
 export default async function WrappedPage({ searchParams }) {
-  const { view } = await searchParams;
+  const { view, from } = await searchParams;
   if (view === 'preview-player' || view === 'preview-example') redirect('/wrapped?view=preview');
   if (view === 'player') redirect('/wrapped');
-  return <WrappedEntry key={view ?? 'club'} view={view ?? 'club'} />;
+  return <WrappedEntry key={view ?? 'club'} view={view ?? 'club'} exitTo={from === 'dashboard' ? '/dashboard' : from === 'news' ? '/news/bcfc-london-2026-wrapped' : '/'} />;
 }

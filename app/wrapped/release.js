@@ -1,0 +1,17 @@
+export const wrappedArticle = {
+  slug: 'bcfc-london-2026-wrapped',
+  date: '2026-12-19',
+  displayDate: '19 December 2026',
+  label: 'CLUB NEWS',
+  category: 'CLUB NEWS',
+  title: 'BCFC London: 2026 Wrapped',
+  summary: 'From Sunday mornings on the Common to a night in Bermondsey, relive the moments that made it a year to remember for Bristol City London Supporters FC.',
+  link: '/news/bcfc-london-2026-wrapped',
+  image: '/news/bcfc-wrapped-2026.webp',
+  imageAlt: 'BCFC London club crest beside 2026 Wrapped',
+  imageWidth: 1200,
+  imageHeight: 630,
+  imageFit: 'contain',
+  thumbnail: true,
+  button: 'Read Story →',
+};

@@ -19,7 +19,12 @@ export default function PushAdmin(){
   for(const result of results)if(result?.error)throw result.error;
   setUsage(results[0].data||[]);setStories(results[1]);setFixtures(results[2].data||[]);setEnabled(results[3].data.broadcasts_enabled);setMessages(results[4].data||[]);setDeliveries(results[5].data||[]);
  }
- useEffect(()=>{load().catch(()=>setMessage('Manager notification information could not be loaded. Please refresh.'));},[]);
+ useEffect(()=>{
+  const refresh=()=>load().catch(()=>setMessage('Manager notification information could not be loaded. Please refresh.'));
+  refresh();
+  window.addEventListener('bcfc-wrapped-release',refresh);
+  return ()=>window.removeEventListener('bcfc-wrapped-release',refresh);
+ },[]);
  const devices=usage.reduce((total,row)=>total+Number(row.subscribed_devices),0);
  const announced=(kind,target)=>messages.some(m=>m.kind===kind&&m.target===String(target));
  async function send(kind,target,title,body){

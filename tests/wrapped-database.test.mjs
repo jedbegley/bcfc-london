@@ -22,12 +22,14 @@ test('edition, account snapshots and referenced media respect the release and ow
     create policy "Own profile" on "Players" for select to authenticated using (user_id = auth.uid());
     create function public.current_user_is_admin() returns boolean language sql stable security definer set search_path = ''
     as $$select exists (select 1 from public."Players" where user_id=auth.uid() and is_admin)$$;
+    create table public.app_push_messages(kind text,target text);
     create table storage.buckets(id text primary key,name text,public boolean,allowed_mime_types text[]);
     create table storage.objects(bucket_id text,name text);
     alter table storage.objects enable row level security;
     grant select on storage.objects to anon, authenticated;
   `);
   await db.exec(await readFile(new URL('../supabase/migrations/20261208190000_wrapped_2026.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../supabase/migrations/20261209120000_wrapped_release_control.sql', import.meta.url), 'utf8'));
   const manager = '00000000-0000-0000-0000-000000000001';
   const player = '00000000-0000-0000-0000-000000000002';
   const inactive = '00000000-0000-0000-0000-000000000003';
@@ -65,10 +67,20 @@ test('edition, account snapshots and referenced media respect the release and ow
   assert.equal((await as('authenticated', manager, media)).length, 3);
   await assert.rejects(() => as('authenticated', manager, 'update public.wrapped_editions set published = true'), /permission denied/);
 
-  await db.exec('update public.wrapped_editions set published=true');
+  const wrappedPush = "insert into public.app_push_messages values ('news','bcfc-london-2026-wrapped')";
+  await assert.rejects(() => db.exec(wrappedPush), /Publish Club Wrapped before announcing it/);
+  await assert.rejects(() => as('anon', '', 'select public.set_wrapped_2026_publication(true)'), /permission denied/);
+  await assert.rejects(() => as('authenticated', player, 'select public.set_wrapped_2026_publication(true)'), /Manager access required/);
+  assert.deepEqual(await as('authenticated', manager, 'select public.set_wrapped_2026_publication(true) as published'), [{published:true}]);
+  assert.deepEqual((await db.query('select * from public.app_push_messages')).rows, []);
+  await db.exec(wrappedPush);
   assert.deepEqual(await as('anon', '', edition), [{ edition: 2026 }]);
   assert.deepEqual(await as('anon', '', media), [{name: 'photo.webp'}, {name: 'video.mp4'}]);
   assert.deepEqual(await as('authenticated', player, snapshots), [{player_id: 2}]);
   assert.deepEqual(await as('authenticated', player, snapshots + ' where player_id=1'), []);
   assert.deepEqual(await as('authenticated', inactive, snapshots), []);
+  assert.deepEqual(await as('authenticated', manager, 'select public.set_wrapped_2026_publication(false) as published'), [{published:false}]);
+  assert.deepEqual(await as('anon', '', edition), []);
+  await assert.rejects(() => db.exec(wrappedPush), /Publish Club Wrapped before announcing it/);
+  await db.exec("insert into public.app_push_messages values ('news','another-story')");
 });

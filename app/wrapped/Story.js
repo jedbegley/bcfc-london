@@ -58,7 +58,7 @@ async function summaryFile(summary) {
   return new File([blob], 'bcfc-london-wrapped-2026.png', { type: 'image/png' });
 }
 
-export default function Story({ slides, summary, preview }) {
+export default function Story({ slides, summary, preview, exitTo }) {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
@@ -131,7 +131,7 @@ export default function Story({ slides, summary, preview }) {
   const media = show ? slide.media : null;
   const photo = media?.type === 'image' && (slide.theme === 'photo' || slide.theme === 'cover');
   const layout = ['award', 'leaderboard', 'dispatch', 'scoreline', 'screens'].includes(slide.layout) ? slide.layout : '';
-  const exit = preview ? '/dashboard' : '/';
+  const exit = preview ? '/dashboard' : exitTo;
   const theme = styles[slide.theme] ?? styles.black;
 
   return (

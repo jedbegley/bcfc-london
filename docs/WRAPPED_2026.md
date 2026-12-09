@@ -23,3 +23,10 @@ Suggested push copy for review
 > Your 2026 Wrapped is here
 >
 > Relive the goals, the new kit and a night against Downing Street XI. Open BCFC London to see the club’s year.
+
+## Launch controls
+
+- Deploy the reviewed branch and apply the release-control migration after production approval. Confirm edition 2026 remains unpublished immediately afterwards.
+- On 19 December, open **Dashboard → Club Wrapped release**. Preview the story and featured article, then select **Publish Club Wrapped**. A single edition flag exposes the story, news article, homepage feature and player dashboard shortcut.
+- Check the homepage, News and the installed app. In **Notify players**, choose **BCFC London: 2026 Wrapped**, select **Notify players of this story**, then confirm separately. The existing queue handles subscribed devices, preferences and duplicate prevention.
+- **Unpublish Club Wrapped** hides the story, article and shortcut. It blocks further announcement inserts. Previously queued or delivered notifications and any already issued media links have a separate lifecycle.

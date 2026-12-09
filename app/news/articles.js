@@ -1,3 +1,5 @@
+import {isWrappedPublished} from "../wrapped/isPublished";
+import {wrappedArticle} from "../wrapped/release";
 import { createClient } from "@supabase/supabase-js";
 import {newsClient,previewCard} from "./published";
 
@@ -105,9 +107,12 @@ const articles = [
 ];
 
 export async function getNewsArticles() {
-  const {data:published,error:publishedError}=await newsClient().rpc("published_news_previews");
+  const [{data:published,error:publishedError}, wrappedPublished] = await Promise.all([
+    newsClient().rpc("published_news_previews"), isWrappedPublished(),
+  ]);
   if(publishedError) console.error("Published news could not be loaded");
   const sorted = [...(published||[]).map(previewCard),...articles].sort((a,b)=>b.date.localeCompare(a.date));
+  if (wrappedPublished) sorted.unshift(wrappedArticle);
   const playerIds = [...new Set(sorted.map(({ imagePlayerId }) => imagePlayerId).filter(Boolean))];
   if (!playerIds.length) return sorted;
 
