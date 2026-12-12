@@ -2,6 +2,10 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped article cover, 12 December 2026
+
+- PR #56 is live. The follow-up review replaces the Wrapped article cover and its dashboard preview with wide crest artwork. The existing social image and homepage card stay in place. Production approval for the article-cover change is pending.
+
 ## Wrapped social link cards, 12 December 2026
 
 - Production at PR #55 shows the 12 December publication date. The article is public.
