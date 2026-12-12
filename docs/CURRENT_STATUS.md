@@ -2,6 +2,10 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped homepage artwork, 12 December 2026
+
+- PR #57 is live on the article page. The follow-up makes the homepage feature and News listing use the same artwork as the article. The X and WhatsApp cards still use their separate launch image. Production approval is pending.
+
 ## Wrapped article cover, 12 December 2026
 
 - PR #56 is live. The follow-up review replaces the Wrapped article cover and its dashboard preview with wide crest artwork. The existing social image and homepage card stay in place. Production approval for the article-cover change is pending.

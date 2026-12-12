@@ -7,7 +7,7 @@ export const wrappedArticle = {
   title: 'BCFC London: 2026 Wrapped',
   summary: 'From Sunday mornings on the Common to a night in Bermondsey, relive the moments that made it a year to remember for Bristol City London Supporters FC.',
   link: '/news/bcfc-london-2026-wrapped',
-  image: '/news/bcfc-wrapped-2026.webp',
+  image: '/news/bcfc-wrapped-2026-article.jpg',
   imageAlt: 'BCFC London club crest beside 2026 Wrapped',
   imageWidth: 1200,
   imageHeight: 630,
