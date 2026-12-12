@@ -1,7 +1,7 @@
 export const wrappedArticle = {
   slug: 'bcfc-london-2026-wrapped',
-  date: '2026-12-19',
-  displayDate: '19 December 2026',
+  date: '2026-12-12',
+  displayDate: '12 December 2026',
   label: 'CLUB NEWS',
   category: 'CLUB NEWS',
   title: 'BCFC London: 2026 Wrapped',
