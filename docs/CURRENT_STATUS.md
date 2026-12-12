@@ -2,6 +2,11 @@
 
 Checked 22 November 2026 (Europe/London). Recheck GitHub, the live site and Supabase before acting. Keep credentials and unpublished player/article details out of Git.
 
+## Wrapped social link cards, 12 December 2026
+
+- Production at PR #55 shows the 12 December publication date. The article is public.
+- The review branch adds a landscape JPEG for Open Graph and X link cards. The article and homepage retain their existing cover. Production approval is pending.
+
 ## Wrapped mobile photo framing, 9 December 2026
 
 - Production is at `6cfbeb2170a479a12cd38ef2eec248ac6ddaa87d` (PR #53). The club edition remains unpublished.
